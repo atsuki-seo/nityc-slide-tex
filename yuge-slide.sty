@@ -1,0 +1,223 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yuge-slide}[2026/05/29 Yuge presentation style for Beamer]
+
+\RequirePackage{iftex}
+\ifLuaTeX
+\else
+  \PackageError{yuge-slide}{LuaLaTeX is required}{Compile this document with LuaLaTeX.}
+\fi
+
+\RequirePackage{geometry}
+\RequirePackage{luatexja}
+\RequirePackage{fontspec}
+\RequirePackage{luatexja-fontspec}
+\RequirePackage{graphicx}
+\RequirePackage{adjustbox}
+\RequirePackage{xcolor}
+\RequirePackage{listings}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\geometry{paperwidth=297mm,paperheight=210mm}
+\defaultfontfeatures{}
+
+\IfFontExistsTF{Noto Sans}{%
+  \setsansfont{Noto Sans}%
+}{%
+  \setsansfont{TeX Gyre Heros}%
+}
+\IfFontExistsTF{Noto Sans Mono}{%
+  \setmonofont{Noto Sans Mono}[Ligatures=NoCommon]%
+}{%
+  \setmonofont{Latin Modern Mono}[Ligatures=NoCommon]%
+}
+\IfFontExistsTF{Noto Sans CJK JP}{%
+  \setmainjfont{Noto Sans CJK JP}%
+  \setsansjfont{Noto Sans CJK JP}%
+}{%
+  \IfFontExistsTF{Hiragino Sans}{%
+    \setmainjfont{Hiragino Sans}%
+    \setsansjfont{Hiragino Sans}%
+  }{%
+    \setmainjfont{Harano Aji Gothic}%
+    \setsansjfont{Harano Aji Gothic}%
+  }%
+}
+
+\definecolor{YugeNavy}{HTML}{12355B}
+\definecolor{YugeBlue}{HTML}{2E6F95}
+\definecolor{YugeAccent}{HTML}{B95D32}
+\definecolor{YugeLine}{HTML}{D6DEE6}
+\definecolor{YugeMuted}{HTML}{5C6670}
+\definecolor{YugeCodeBg}{HTML}{F6F8FA}
+\definecolor{YugeCodeLine}{HTML}{D0D7DE}
+
+\newcommand*\YugeHeaderLogoFile{nityc-yuge.jpeg}
+\newcommand*\YugeHeaderText{弓削商船高等専門学校 情報工学科}
+\newcommand*\YugeHeaderLogoHeight{7mm}
+\newcommand*\YugeTitleInfoText{}
+\newcommand*\YugeTitleInfo[1]{\renewcommand*\YugeTitleInfoText{#1}}
+
+\newlength{\YugeHeaderHeight}
+\setlength{\YugeHeaderHeight}{12mm}
+\newlength{\YugeHeaderRightMargin}
+\setlength{\YugeHeaderRightMargin}{6mm}
+\newlength{\YugeHeaderGap}
+\setlength{\YugeHeaderGap}{2mm}
+
+\newcommand*\YugeBodyFont{\sffamily\gtfamily\fontsize{20}{28}\selectfont}
+\newcommand*\YugeSubBodyFont{\sffamily\gtfamily\fontsize{16}{24}\selectfont}
+\newcommand*\YugeFrameTitleFont{\sffamily\gtfamily\fontsize{28}{36}\selectfont}
+\newcommand*\YugeTitleFont{\sffamily\gtfamily\fontsize{40}{48}\selectfont}
+\newcommand*\YugeTitleMetaFont{\sffamily\gtfamily\fontsize{20}{28}\selectfont}
+\newcommand*\YugeTitleInfoFont{\sffamily\gtfamily\fontsize{16}{24}\selectfont}
+\newcommand*\YugeSectionTitleFont{\sffamily\gtfamily\fontsize{40}{48}\selectfont}
+\newcommand*\YugeHeaderFont{\sffamily\gtfamily\fontsize{12}{16}\selectfont}
+\newcommand*\YugeCodeFont{\ttfamily\fontsize{16}{20}\selectfont}
+\newcommand*\YugeInlineCode[1]{{\YugeCodeFont #1}}
+\newcommand*\YugeSmallFont{\sffamily\gtfamily\fontsize{16}{24}\selectfont}
+\newcommand*\YugeItemSymbol{\raisebox{0.28ex}{\fontsize{8}{8}\selectfont$\blacktriangleright$}}
+\newcommand*\YugeSubItemSymbol{\raisebox{0.24ex}{\fontsize{8}{8}\selectfont$\blacktriangleright$}}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\setbeamersize{text margin left=14mm,text margin right=14mm}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=YugeNavy,bg=white}
+\setbeamercolor{title}{fg=YugeNavy,bg=white}
+\setbeamercolor{subtitle}{fg=YugeMuted,bg=white}
+\setbeamercolor{author}{fg=black,bg=white}
+\setbeamercolor{yuge title info}{fg=YugeMuted,bg=white}
+\setbeamercolor{date}{fg=YugeMuted,bg=white}
+\setbeamercolor{structure}{fg=YugeBlue}
+\setbeamercolor{yuge headline}{fg=YugeNavy,bg=white}
+\setbeamercolor{yuge section title}{fg=YugeNavy,bg=white}
+\setbeamercolor{yuge section subtitle}{fg=YugeMuted,bg=white}
+
+\setbeamerfont{normal text}{size=\YugeBodyFont}
+\setbeamerfont{frametitle}{size=\YugeFrameTitleFont,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\YugeSubBodyFont}
+\setbeamerfont{title}{size=\YugeTitleFont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\YugeBodyFont}
+\setbeamerfont{author}{size=\YugeTitleMetaFont}
+\setbeamerfont{yuge title info}{size=\YugeTitleInfoFont}
+\setbeamerfont{date}{size=\YugeTitleMetaFont}
+\setbeamerfont{itemize/enumerate body}{size=\YugeBodyFont}
+\setbeamerfont{itemize/enumerate subbody}{size=\YugeSubBodyFont}
+\setbeamerfont{yuge headline}{size=\YugeHeaderFont}
+\setbeamerfont{yuge section title}{size=\YugeSectionTitleFont,series=\bfseries}
+\setbeamerfont{yuge section subtitle}{size=\YugeBodyFont}
+
+\setbeamertemplate{itemize item}{\color{YugeAccent}\YugeItemSymbol}
+\setbeamertemplate{itemize subitem}{\color{YugeBlue}\YugeSubItemSymbol}
+\setbeamertemplate{itemize/enumerate body begin}{\setlength{\itemsep}{0.22\baselineskip}}
+\lstdefinestyle{YugeCode}{%
+  basicstyle=\YugeCodeFont,
+  backgroundcolor=\color{YugeCodeBg},
+  rulecolor=\color{YugeCodeLine},
+  frame=single,
+  framerule=0.4pt,
+  xleftmargin=3mm,
+  xrightmargin=3mm,
+  aboveskip=2mm,
+  belowskip=2mm,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=2
+}
+\lstnewenvironment{YugeCode}[1][]{\lstset{style=YugeCode,#1}}{}
+
+\makeatletter
+\renewcommand\kanjifamilydefault{\gtdefault}
+\beamer@centeredfalse
+\define@key{beamerframe}{t}[true]{%
+  \beamer@frametopskip=0.5mm\relax%
+  \beamer@framebottomskip=0pt plus 1fill\relax%
+  \beamer@frametopskipautobreak=\beamer@frametopskip\relax%
+  \beamer@framebottomskipautobreak=\beamer@framebottomskip\relax%
+}
+
+\newcommand*\Yuge@HeaderContent{%
+  \adjustbox{valign=c}{%
+    \includegraphics[height=\YugeHeaderLogoHeight]{\YugeHeaderLogoFile}%
+  }%
+  \hspace{\YugeHeaderGap}%
+  \adjustbox{valign=c}{%
+    {\usebeamerfont{yuge headline}\usebeamercolor[fg]{yuge headline}\YugeHeaderText}%
+  }%
+}
+
+\setbeamertemplate{headline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=\YugeHeaderHeight,dp=0pt]{yuge headline}%
+      \vbox to \YugeHeaderHeight{%
+        \vfil%
+        \hbox to \paperwidth{%
+          \hfil%
+          \Yuge@HeaderContent%
+          \hspace*{\YugeHeaderRightMargin}%
+        }%
+        \vfil%
+      }%
+    \end{beamercolorbox}%
+  }%
+}
+
+\setbeamertemplate{frametitle}{%
+  \vskip1mm%
+  \begin{beamercolorbox}[wd=\textwidth,sep=0pt,leftskip=0pt,rightskip=0pt]{frametitle}%
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
+    \ifx\insertframesubtitle\@empty%
+    \else%
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}%
+    \fi%
+  \end{beamercolorbox}%
+  \vskip-7mm%
+  {\color{YugeLine}\rule{\textwidth}{0.5pt}\par}%
+  \vskip0pt%
+}
+
+\addtobeamertemplate{frame begin}{\YugeBodyFont}{}
+
+\newcommand*\YugeTitleSlide{%
+  \begin{frame}[t]
+    \vspace*{38mm}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+    \ifx\insertsubtitle\@empty%
+    \else%
+      \vspace{6mm}{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+    \fi%
+    \vfill
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+    \ifx\YugeTitleInfoText\@empty%
+      \ifx\insertinstitute\@empty%
+      \else%
+        \vspace{2mm}{\usebeamerfont{yuge title info}\usebeamercolor[fg]{yuge title info}\insertinstitute\par}%
+      \fi%
+    \else%
+      \vspace{2mm}{\usebeamerfont{yuge title info}\usebeamercolor[fg]{yuge title info}\YugeTitleInfoText\par}%
+    \fi%
+    \vspace*{14mm}
+  \end{frame}
+}
+
+\newcommand*\YugeSectionSlide[2][]{%
+  \begin{frame}[t]
+    \vspace*{58mm}
+    {\usebeamerfont{yuge section title}\usebeamercolor[fg]{yuge section title}#2\par}
+    \if\relax\detokenize{#1}\relax%
+    \else%
+      \vspace{6mm}{\usebeamerfont{yuge section subtitle}\usebeamercolor[fg]{yuge section subtitle}#1\par}%
+    \fi%
+  \end{frame}
+}
+\makeatother
+
+\mode<all>

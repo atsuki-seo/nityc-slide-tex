@@ -1,0 +1,108 @@
+\documentclass[14pt]{beamer}
+\usepackage{yuge-slide}
+
+\title{Git 入門}
+\subtitle{バージョン管理の基本}
+\author{瀬尾 敦生}
+\YugeTitleInfo{弓削商船高等専門学校 情報工学科}
+
+\begin{document}
+
+\YugeTitleSlide
+
+\YugeSectionSlide[作業履歴を安全に残す]{Git の基本}
+
+\begin{frame}{Git で扱う流れ}
+  \begin{itemize}
+    \item 変更を作業ディレクトリで確認する
+      \begin{itemize}
+        \item 現在のブランチ
+        \item 差分の範囲
+      \end{itemize}
+    \item 必要な変更をステージングする
+    \item 意味のある単位でコミットする
+      \begin{itemize}
+        \item 関連する変更だけを含める
+        \item メッセージを短く具体的に書く
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{確認コマンド}
+  \begin{itemize}
+    \item \texttt{git status}
+    \item \texttt{git diff}
+    \item \texttt{git log --oneline}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{コード挿入例}
+\begin{YugeCode}[language=Python]
+def commit_message(kind, subject):
+    return f"{kind}: {subject}"
+
+print(commit_message("feat", "add slide examples"))
+\end{YugeCode}
+\end{frame}
+
+\begin{frame}{表挿入例}
+  \centering
+  {\YugeSmallFont
+  \begin{tabular}{>{\raggedright\arraybackslash}p{34mm}cc}
+    \toprule
+    操作 & 作業対象 & 履歴に残る \\
+    \midrule
+    \YugeInlineCode{git add} & ステージ & いいえ \\
+    \YugeInlineCode{git commit} & リポジトリ & はい \\
+    \YugeInlineCode{git push} & リモート & はい \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{frame}
+
+\begin{frame}{図挿入例: TikZ}
+  \centering
+  \begin{tikzpicture}[
+    node distance=22mm,
+    box/.style={draw=YugeLine, rounded corners=1mm, fill=YugeCodeBg,
+      minimum width=34mm, minimum height=12mm, font=\YugeSmallFont},
+    arrow/.style={-Latex, very thick, color=YugeBlue}
+  ]
+    \node[box] (work) {作業};
+    \node[box, right=of work] (stage) {ステージ};
+    \node[box, right=of stage] (repo) {履歴};
+    \draw[arrow] (work) -- node[above, font=\YugeCodeFont] {add} (stage);
+    \draw[arrow] (stage) -- node[above, font=\YugeCodeFont] {commit} (repo);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{図挿入例: Mermaid}
+  \centering
+  \includegraphics[width=0.76\textwidth,height=0.52\textheight,keepaspectratio]{sample-mermaid.png}
+\end{frame}
+
+\begin{frame}{図挿入例: PlantUML}
+  \centering
+  \includegraphics[width=0.70\textwidth,height=0.52\textheight,keepaspectratio]{sample-uml.png}
+\end{frame}
+
+\begin{frame}{二段組の例}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item 変更内容を確認する
+        \item コミット単位を決める
+        \item メッセージを書く
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item 小さく分ける
+        \item 目的を一文で書く
+        \item 関連変更を混ぜない
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
