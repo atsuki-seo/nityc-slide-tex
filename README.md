@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="nityc-yuge.jpeg" alt="NITYC Yuge logo" width="96">
+  <img src="assets/logos/nityc-yuge.jpeg" alt="NITYC Yuge logo" width="96">
 </p>
 
 # nityc-slide-tex
@@ -9,18 +9,19 @@
 ## Files
 
 - `yuge-slide.sty`: Beamer 用スタイルファイル
-- `sample.tex`: サンプルスライド
-- `sample.pdf`: サンプル出力
-- `sample-mermaid.mmd`, `sample-mermaid.png`: Mermaid 図のサンプル
-- `sample-uml.puml`, `sample-uml.png`: PlantUML 図のサンプル
-- `mermaid-puppeteer.json`: Mermaid 出力用設定
+- `assets/logos/nityc-yuge.jpeg`: ヘッダーロゴ
+- `examples/sample.tex`: サンプルスライド
+- `examples/sample.pdf`: サンプル出力
+- `examples/sample-mermaid.mmd`, `examples/sample-mermaid.png`: Mermaid 図のサンプル
+- `examples/sample-uml.puml`, `examples/sample-uml.png`: PlantUML 図のサンプル
+- `examples/mermaid-puppeteer.json`: Mermaid 出力用設定
 
 ## Usage
 
-LuaLaTeX で `sample.tex` をコンパイルします。
+LuaLaTeX で `examples/sample.tex` をコンパイルします。
 
 ```bash
-lualatex sample.tex
+lualatex -output-directory=examples examples/sample.tex
 ```
 
 スライド本文では次のようにスタイルを読み込みます。
